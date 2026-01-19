@@ -2,6 +2,7 @@
 
 import cv2
 import numpy as np
+import matplotlib.pyplot as plt
 from pathlib import Path
 
 
@@ -49,6 +50,41 @@ def main():
     cv2.imwrite(OUTPUT_MASK_PATH, final_mask)
 
     print("✅ Semantic-Physics mask saved at:", OUTPUT_MASK_PATH)
+
+    # ----------------------------
+    # Debug Visualization
+    # ----------------------------
+    plt.figure(figsize=(10, 4))
+    
+    plt.subplot(1, 3, 1)
+    plt.title("Object Mask")
+    plt.imshow(object_mask * 255, cmap="gray")
+    plt.axis("off")
+
+    plt.subplot(1, 3, 2)
+    plt.title("Owned Shadow")
+    plt.imshow(owned_shadow * 255, cmap="gray")
+    plt.axis("off")
+
+    plt.subplot(1, 3, 3)
+    plt.title("Semantic + Physics Mask")
+    plt.imshow(final_mask, cmap="gray")
+    plt.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+
+    # ----------------------------
+    # Optional: Depth-Aware Thresholding
+    # ----------------------------
+    # Uncomment below for stricter depth-based fusion:
+    # depth = cv2.imread("data/depth/depth_map.png", 0)
+    # if depth is not None:
+    #     depth_norm = depth / 255.0
+    #     fused_depth_aware = (object_mask > 0) | ((owned_shadow > 0) & (depth_norm < 0.85))
+    #     fused_depth_aware = fused_depth_aware.astype(np.uint8) * 255
+    #     cv2.imwrite("data/masks/semantic_physics_mask_depth_aware.png", fused_depth_aware)
+    #     print("✅ Depth-aware mask saved at: data/masks/semantic_physics_mask_depth_aware.png")
 
 
 if __name__ == "__main__":

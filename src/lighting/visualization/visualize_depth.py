@@ -8,7 +8,7 @@ from src.lighting.depth.depth_utils import normalize_depth, smooth_depth, depth_
 
 
 def main():
-    img = cv2.imread("data/raw/sample_pole.jpg")
+    img = cv2.imread("data/raw/sample.jpg")
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
     model, transform = load_midas()
@@ -37,7 +37,7 @@ def main():
 
     plt.show(block=True)
 
-    cv2.imwrite("data/depth/depth_map.png", (depth * 255).astype("uint8"))
+    cv2.imwrite("data/depth/depth_map.png", (depth_n * 255).astype("uint8"))
 
 if __name__ == "__main__":
     main()

@@ -52,7 +52,7 @@ class SemanticDependencyEngine:
 
         # --- Load final semantic-physics mask ---
         # Phase IV consumes a final pre-combined mask
-        mask_pil = Image.open(object_mask_path).convert("L").resize((512, 512))
+        mask_pil = Image.open("data/masks/semantic_physics_mask.png").convert("L").resize((512, 512))
 
         # --- Optional depth conditioning ---
         extra_kwargs = {}

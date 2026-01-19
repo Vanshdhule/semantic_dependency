@@ -2,10 +2,10 @@ from pathlib import Path
 from src.inpainting.diffusion.semantic_conditioning import combine_object_shadow_masks
 
 # Paths
-OBJECT_MASK = "data/masks/sample_pole_mask.png"
+OBJECT_MASK = "data/masks/sample.jpg"
 
 # TEMP: reuse object mask as shadow mask if none exists
-SHADOW_MASK = "data/masks/sample_pole_mask.png"
+SHADOW_MASK = "data/masks/sample.jpg"
 
 OUT_PATH = Path("outputs/diffusion/semantic_combined_mask.png")
 OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

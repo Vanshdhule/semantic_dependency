@@ -20,9 +20,9 @@ def main():
     # ----------------------------
     # Load image
     # ----------------------------
-    img = cv2.imread("data/raw/sample_pole.jpg")
+    img = cv2.imread("data/raw/sample.jpg")
     if img is None:
-        raise FileNotFoundError("Image not found: data/raw/sample_pole.jpg")
+        raise FileNotFoundError("Image not found: data/raw/sample.jpg")
 
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
